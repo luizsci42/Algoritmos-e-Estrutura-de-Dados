@@ -10,10 +10,19 @@ public class Vertice {
     private List<Aresta> arestas;
     private List<Vertice> vizinhos;
     private int grau = 0;
+    
+    /**
+     * Permite criar um vértice isolado, sem ligação com outros.
+     * @param nome Identificador do vértice.
+     */
+    public Vertice(String nome) {
+        this.id = nome;
+    }
 
     /**
      * Permite criar um vértice isolado, sem ligação com outros.
-     * @param valor O valor armazenado no vértice
+     * @param nome Identificador do vértice.
+     * @param valor O valor armazenado no vértice.
      */
     public Vertice(String nome, Object valor) {
         this.id = nome;
@@ -30,7 +39,7 @@ public class Vertice {
     public void adicionarVizinho(Vertice vertice) {
         Aresta aresta = new Aresta(this, vertice);
 
-        if (arestas == null) {
+        if (arestas == null || vizinhos == null) {
             arestas = new ArrayList<>();
             vizinhos = new ArrayList<>();
         }

@@ -1,11 +1,9 @@
 package estruturas;
 
-import java.util.prefs.NodeChangeEvent;
-
 /**
  * Em uma árvore geral (general tree), cada nó pode ter um
  * número árbitrário de descendentes. A representação de tal
- * árvore é feitua tutilizando a estrutura de grafos, que
+ * árvore é feita utilizando a estrutura de grafos, que
  * será abordada posteriormente. No entanto, a implementação
  * em grafos trazem prejuízos quanto aos processos de uma
  * árvore, sendo mais vantajoso converter árevores gerais
