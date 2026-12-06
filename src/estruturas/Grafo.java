@@ -1,158 +1,12 @@
 package estruturas;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import utils.Aresta;
+import utils.Vertice;
+import ordenacao.Quicksort;
 
-/**
- *
- */
-class Vertice {
-    private String id;
-    // O valor é utilizado em grafos rotulados
-    private Object valor;
-    private List<Aresta> arestas;
-    private List<Vertice> vizinhos;
-    private int grau = 0;
-
-    /**
-     * Permite criar um vértice isolado, sem ligação com outros.
-     * @param valor O valor armazenado no vértice
-     */
-    public Vertice(String nome, Object valor) {
-        this.id = nome;
-        this.valor = valor;
-    }
-
-    public Vertice(Object valor, Aresta aresta) {
-        this.valor = valor;
-        this.arestas = new ArrayList<>();
-        this.arestas.add(aresta);
-        this.grau += 1;
-    }
-
-    public void adicionarVizinho(Vertice vertice) {
-        Aresta aresta = new Aresta(this, vertice);
-
-        if (arestas == null) {
-            List<Aresta> arestas1 = new ArrayList<>();
-            vizinhos = new ArrayList<>();
-
-            arestas1.add(aresta);
-            this.arestas = arestas1;
-        }
-        else {
-            this.arestas.add(aresta);
-        }
-
-        vizinhos.add(vertice);
-        // O grau deste nó é incrementado
-        this.grau += 1;
-        // O grau do vértice ao qual este se conecta também é incrementado
-        vertice.setGrau();
-        // O vértice ao qual se conecta também ganha uma nova aresta
-        aresta = new Aresta(vertice, this);
-        vertice.adicionarAresta(aresta);
-    }
-
-    private void adicionarAresta(Aresta aresta) {
-        List<Aresta> conjArestas = this.arestas;
-
-        if (conjArestas == null) {
-            conjArestas = new ArrayList<>();
-            this.arestas = conjArestas;
-        }
-        this.arestas.add(aresta);
-    }
-
-    public void mostrarArestas() {
-        for(Aresta aresta : arestas) {
-            System.out.println(aresta);
-        }
-    }
-
-    @Override
-    public String toString() {
-        return this.id;
-    }
-
-    public String getNome() {
-        return id;
-    }
-
-    public void setNome(String nome) {
-        this.id = nome;
-    }
-
-    public Object getValor() {
-        return valor;
-    }
-
-    public void setValor(Object valor) {
-        this.valor = valor;
-    }
-
-    public int getGrau() {
-        return grau;
-    }
-
-    private void setGrau() {
-        this.grau += 1;
-    }
-
-    public List<Aresta> getArestas() {
-        return arestas;
-    }
-
-    public List<Vertice> getVizinhos() {
-        return this.vizinhos;
-    }
-}
-
-/**
- * Uma aresta conecta dois Vértices
- */
-class Aresta {
-    private Vertice a;
-    private final Vertice b;
-    private Vertice proximo;
-
-    public Aresta(Vertice a, Vertice b) {
-        this.a = a;
-        this.b = b;
-    }
-
-    public Aresta(Vertice a, Vertice b, boolean orientado) {
-        if (orientado) {
-            this.b = b;
-            this.setProximo(b);
-        }
-        else {
-            this.a = a;
-            this.b = b;
-        }
-    }
-
-    @Override
-    public String toString() {
-        return "(" + a + ", " + b + ")";
-    }
-
-    public Vertice getProximo() {
-        return proximo;
-    }
-
-    public void setProximo(Vertice proximo) {
-        this.proximo = proximo;
-    }
-
-    public Vertice getA() {
-        return a;
-    }
-
-    public Vertice getB() {
-        return b;
-    }
-}
 
 /**
  * Implementa um grafo não orientado. Para um grafo orientado, veja a classe DiGrafo.java
@@ -189,7 +43,7 @@ public class Grafo {
     // O conjunto de vértices do grafo
     private List<Vertice> vertices;
     // O conjunto de arestas do grafo
-    private List<Aresta> arestas;
+    private ArrayList<Aresta> arestas;
     // O tamanho do grafo é dado pelo número de vértices que contém
     private int tamanho;
 
@@ -282,8 +136,27 @@ public class Grafo {
         // TODO: implementar árvore geradora mínima
     }
 
-    public void dijkistra() {
-        // TODO: implementar algoritmo de Dijkstra
+    /**
+     * Em um grafo com pesos, o algoritmo 
+     * encontra o menor caminho para todos os outros vértices do grafo, 
+     * a partir de um vértice inicial.
+     * 
+     * @param grafo O grafo com pesos
+     * @param inicial
+     */
+    public void dijkstra(Grafo grafo, Vertice inicial) {
+        Quicksort quicksort = new Quicksort();
+        ArrayList<Aresta> arestasOrdenadas = quicksort.sort(arestas);
+
+        int quantidadeArestas = arestas.size();
+        int[] distancias = new int[quantidadeArestas];
+
+        // Inicializa todas as distâncias com valor "infinito"
+        for(int i = 0; i < quantidadeArestas; i++) {
+            distancias[i] = Integer.MAX_VALUE;
+        }
+
+        distancias[0] = 0; // O valor da distância do vértice inicial
     }
 
     public void warshall() {
