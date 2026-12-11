@@ -2,6 +2,15 @@ package aplicacoes;
 
 import estruturas.ArvoreBinariaBusca;
 
+/**
+ * Exemplo de aplicação de árvores para o algoritmo Minimax.
+ * O algoritmo Minimax é utilizado em jogos de dois jogadores (soma zero) para
+ * escolher a jogada ótima, alternando entre níveis que maximizam (MAX) e
+ * minimizam (MIN) a pontuação a partir dos valores nos nós folha da árvore de decisão.
+ *
+ * TODO: Implementar o algoritmo Minimax percorrendo a árvore de decisão
+ * (atualmente a classe apenas cria uma árvore com valores de exemplo e a percorre em pré-ordem).
+ */
 public class MinimaxExemplo {
     ArvoreBinariaBusca jogo = new ArvoreBinariaBusca();
 

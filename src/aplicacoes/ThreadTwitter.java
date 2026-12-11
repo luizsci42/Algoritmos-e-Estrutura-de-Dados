@@ -66,6 +66,8 @@ class Mensagem {
             }
         }
 
+        scanner.close();
+
         tt.mostrarThread();
     }
 }
