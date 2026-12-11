@@ -4,11 +4,21 @@ import estruturas.Arvore;
 import utils.Vertice;
 
 
-/*
- * Implementação das n rainhas com o uso da estratégia de Backtracking.
- * Lembrando que o backtracking utiliza Busca em Profundidade.
-
-*/
+/**
+ * Problema das N Rainhas (N-Queens) utilizando a estratégia de Backtracking.
+ *
+ * <p>Contexto do problema:
+ * O objetivo é posicionar N rainhas em um tabuleiro de xadrez de dimensão N x N
+ * de forma que nenhuma rainha possa atacar outra. Como no xadrez a rainha se move
+ * na horizontal, vertical e diagonais, duas rainhas não podem compartilhar a mesma
+ * linha, a mesma coluna nem a mesma diagonal.
+ *
+ * <p>Abordagem:
+ * A solução utiliza Backtracking (baseado em Busca em Profundidade) sobre uma árvore
+ * de espaço de estados: cada nível representa a escolha de posição de uma rainha e
+ * caminhos que violam as restrições são descartados (poda), retrocedendo para tentar
+ * novas posições até encontrar uma configuração válida.
+ */
 public class NRainhas {
     private int tabuleiro[][];
 
